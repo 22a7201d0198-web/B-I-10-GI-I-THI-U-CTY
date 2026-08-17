@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商务汉语 - Tiếng Trung Thương Mại</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #d81b60;
+            --primary-pink-hover: #c2185b;
+            --gradient-bg: linear-gradient(135deg, #a81c51 0%, #5e35b1 50%, #1e88e5 100%);
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --card-hover-shadow: 0 8px 25px rgba(216, 27, 96, 0.15);
+            --border-radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #2c3e50;
+            padding-bottom: 60px;
+        }
+
+        /* Hero Banner matching image header style */
+        .hero-banner {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 45px 20px 65px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background-color: #7cb342;
+            color: white;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .hero-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+
+        .logo-circle {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d81b60;
+            font-weight: 700;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .hero-main-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-sub-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            opacity: 0.95;
+            margin-left: 90px;
+            margin-top: -6px;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            opacity: 0.88;
+            margin-left: 90px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .tag-group {
+            display: flex;
+            gap: 12px;
+            margin-left: 90px;
+            flex-wrap: wrap;
+        }
+
+        .tag-item {
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-weight: 500;
+        }
+
+        /* Navigation Tabs Header */
+        .tabs-container {
+            max-width: 1100px;
+            margin: -30px auto 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tabs-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1.5px solid #eaeaea;
+            padding: 14px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            user-select: none;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: #d81b60;
+        }
+
+        .tab-btn .tab-num {
+            display: block;
+            font-size: 0.85rem;
+            color: #d81b60;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .tab-btn .tab-text {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #444;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-pink);
+            border-color: var(--primary-pink);
+            box-shadow: 0 6px 18px rgba(216, 27, 96, 0.35);
+        }
+
+        .tab-btn.active .tab-num,
+        .tab-btn.active .tab-text {
+            color: white;
+        }
+
+        /* Section Title & Sub-categories */
+        .content-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 1.3rem;
+            color: #d81b60;
+            font-weight: 700;
+            border-left: 5px solid #d81b60;
+            padding-left: 12px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* Vocab Card Style */
+        .vocab-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #edf2f7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: #f8bbd0;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f0f4f8;
+            padding-bottom: 12px;
+        }
+
+        .chinese-term {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a202c;
+            line-height: 1.2;
+        }
+
+        .pinyin-term {
+            font-size: 0.95rem;
+            color: var(--primary-pink);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .meaning-term {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .audio-btn {
+            background: #fce4ec;
+            border: none;
+            color: var(--primary-pink);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .audio-btn:hover {
+            background: var(--primary-pink);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        /* Duty / Sentence Box */
+        .duty-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-pink);
+            padding: 12px 14px;
+            border-radius: 4px 8px 8px 4px;
+            margin-top: 8px;
+        }
+
+        .duty-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .duty-zh {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .duty-vi {
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        .badge-index {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title-group { flex-direction: column; align-items: flex-start; }
+            .hero-sub-title, .hero-desc, .tag-group { margin-left: 0; }
+            .tabs-wrapper { grid-template-columns: repeat(2, 1fr); }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+        <div class="hero-container">
+            <span class="badge-pill">商务汉语 · BÀI HỌC TIẾNG TRUNG THƯƠNG MẠI</span>
+            <div class="hero-title-group">
+                <div class="logo-circle">商</div>
+                <h1 class="hero-main-title">公司结构与职能词汇</h1>
+            </div>
+            <h2 class="hero-sub-title">Sơ đồ tổ chức, chức vụ, nhiệm vụ & Động từ công sở</h2>
+            <p class="hero-desc">Tổng hợp toàn bộ từ vựng, phiên âm Pinyin, ý nghĩa và nhiệm vụ chuyên môn theo 4 nhóm chức năng.</p>
+            <div class="tag-group">
+                <span class="tag-item">01. Các bộ phận</span>
+                <span class="tag-item">02. Chức vụ</span>
+                <span class="tag-item">03. Nhiệm vụ bộ phận</span>
+                <span class="tag-item">04. Động từ công việc</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-container">
+        <div class="tabs-wrapper">
+            <button class="tab-btn active" onclick="switchTab(0)">
+                <span class="tab-num">01</span>
+                <span class="tab-text">Bộ Phận Công Ty</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(1)">
+                <span class="tab-num">02</span>
+                <span class="tab-text">Các Chức Vụ</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(2)">
+                <span class="tab-num">03</span>
+                <span class="tab-text">Nhiệm Vụ Bộ Phận</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab(3)">
+                <span class="tab-num">04</span>
+                <span class="tab-text">Động Từ Công Việc</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-container">
+        
+        <!-- SECTION 1: BỘ PHẬN -->
+        <div id="tab-0" class="tab-content active">
+            <div class="card-grid" id="grid-departments"></div>
+        </div>
+
+        <!-- SECTION 2: CHỨC VỤ -->
+        <div id="tab-1" class="tab-content">
+            <div class="section-header"><h2>Lãnh Đạo Cấp Cao</h2></div>
+            <div class="card-grid" id="grid-pos-executive"></div>
+
+            <div class="section-header"><h2>Cấp Quản Lý</h2></div>
+            <div class="card-grid" id="grid-pos-manager"></div>
+
+            <div class="section-header"><h2>Nhân Viên / Chuyên Viên</h2></div>
+            <div class="card-grid" id="grid-pos-staff"></div>
+        </div>
+
+        <!-- SECTION 3: NHIỆM VỤ -->
+        <div id="tab-2" class="tab-content">
+            <div class="card-grid" id="grid-duties"></div>
+        </div>
+
+        <!-- SECTION 4: ĐỘNG TỪ -->
+        <div id="tab-3" class="tab-content">
+            <div class="section-header"><h2>Nhóm Quản Lý</h2></div>
+            <div class="card-grid" id="grid-verb-manage"></div>
+
+            <div class="section-header"><h2>Nhóm Kinh Doanh</h2></div>
+            <div class="card-grid" id="grid-verb-sales"></div>
+
+            <div class="section-header"><h2>Nhóm Sản Xuất – Kho – Đóng Gói – Lắp Ráp</h2></div>
+            <div class="card-grid" id="grid-verb-prod"></div>
+
+            <div class="section-header"><h2>Nhóm Xử Lý Công Việc</h2></div>
+            <div class="card-grid" id="grid-verb-process"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Full Data Definitions from User Input
+        const departmentsData = [
+            { id: 1, zh: "人事部", py: "rénshì bù", vi: "Phòng nhân sự" },
+            { id: 2, zh: "人力资源部", py: "rénlì zīyuán bù", vi: "Phòng nguồn nhân lực" },
+            { id: 3, zh: "行政部", py: "xíngzhèng bù", vi: "Phòng hành chính" },
+            { id: 4, zh: "财务部", py: "cáiwù bù", vi: "Phòng tài chính" },
+            { id: 5, zh: "会计部", py: "kuàijì bù", vi: "Phòng kế toán" },
+            { id: 6, zh: "销售部", py: "xiāoshòu bù", vi: "Phòng kinh doanh" },
+            { id: 7, zh: "市场部", py: "shìchǎng bù", vi: "Phòng thị trường" },
+            { id: 8, zh: "营销部", py: "yíngxiāo bù", vi: "Phòng marketing" },
+            { id: 9, zh: "客服部", py: "kèfú bù", vi: "Phòng chăm sóc khách hàng" },
+            { id: 10, zh: "采购部", py: "cǎigòu bù", vi: "Phòng thu mua" },
+            { id: 11, zh: "生产部", py: "shēngchǎn bù", vi: "Phòng sản xuất" },
+            { id: 12, zh: "研发部", py: "yánfā bù", vi: "Phòng R&D" },
+            { id: 13, zh: "技术部", py: "jìshù bù", vi: "Phòng kỹ thuật" },
+            { id: 14, zh: "产品部", py: "chǎnpǐn bù", vi: "Phòng sản phẩm" },
+            { id: 15, zh: "质量部", py: "zhìliàng bù", vi: "Phòng chất lượng" },
+            { id: 16, zh: "物流部", py: "wùliú bù", vi: "Phòng logistics" },
+            { id: 17, zh: "仓储部", py: "cāngchǔ bù", vi: "Bộ phận kho" },
+            { id: 18, zh: "包装部", py: "bāozhuāng bù", vi: "Bộ phận đóng gói" },
+            { id: 19, zh: "组装部", py: "zǔzhuāng bù", vi: "Bộ phận lắp ráp" },
+            { id: 20, zh: "法务部", py: "fǎwù bù", vi: "Phòng pháp chế" },
+            { id: 21, zh: "信息技术部", py: "xìnxī jìshù bù", vi: "Phòng CNTT" },
+            { id: 22, zh: "设计部", py: "shèjì bù", vi: "Phòng thiết kế" },
+            { id: 23, zh: "公关部", py: "gōngguān bù", vi: "Phòng quan hệ công chúng" },
+            { id: 24, zh: "出口部", py: "chūkǒu bù", vi: "Phòng xuất khẩu" },
+            { id: 25, zh: "进口部", py: "jìnkǒu bù", vi: "Phòng nhập khẩu" },
+            { id: 26, zh: "国际贸易部", py: "guójì màoyì bù", vi: "Phòng thương mại quốc tế" }
+        ];
+
+        const positionsExecutive = [
+            { zh: "董事长", py: "dǒngshìzhǎng", vi: "Chủ tịch HĐQT" },
+            { zh: "副董事长", py: "fù dǒngshìzhǎng", vi: "Phó chủ tịch HĐQT" },
+            { zh: "董事", py: "dǒngshì", vi: "Thành viên HĐQT" },
+            { zh: "总裁", py: "zǒngcái", vi: "Tổng tài" },
+            { zh: "副总裁", py: "fù zǒngcái", vi: "Phó tổng tài" },
+            { zh: "首席执行官", py: "shǒuxí zhíxíngguān", vi: "CEO" },
+            { zh: "首席财务官", py: "shǒuxí cáiwùguān", vi: "CFO" },
+            { zh: "总经理", py: "zǒngjīnglǐ", vi: "Tổng giám đốc" },
+            { zh: "副总经理", py: "fù zǒngjīnglǐ", vi: "Phó tổng giám đốc" }
+        ];
+
+        const positionsManager = [
+            { zh: "经理", py: "jīnglǐ", vi: "Quản lý / Trưởng phòng" },
+            { zh: "部门经理", py: "bùmén jīnglǐ", vi: "Trưởng phòng" },
+            { zh: "副经理", py: "fù jīnglǐ", vi: "Phó phòng" },
+            { zh: "主管", py: "zhǔguǎn", vi: "Chủ quản" },
+            { zh: "部门主管", py: "bùmén zhǔguǎn", vi: "Trưởng bộ phận" },
+            { zh: "副主管", py: "fù zhǔguǎn", vi: "Phó chủ quản" },
+            { zh: "负责人", py: "fùzérén", vi: "Người phụ trách" },
+            { zh: "项目经理", py: "xiàngmù jīnglǐ", vi: "Quản lý dự án" },
+            { zh: "组长", py: "zǔzhǎng", vi: "Trưởng nhóm" },
+            { zh: "副组长", py: "fù zǔzhǎng", vi: "Phó nhóm" }
+        ];
+
+        const positionsStaff = [
+            { zh: "员工", py: "yuángōng", vi: "Nhân viên" },
+            { zh: "专员", py: "zhuānyuán", vi: "Chuyên viên" },
+            { zh: "高级专员", py: "gāojí zhuānyuán", vi: "Chuyên viên cao cấp" },
+            { zh: "助理", py: "zhùlǐ", vi: "Trợ lý" },
+            { zh: "秘书", py: "mìshū", vi: "Thư ký" },
+            { zh: "实习生", py: "shíxíshēng", vi: "Thực tập sinh" },
+            { zh: "顾问", py: "gùwèn", vi: "Cố vấn" },
+            { zh: "工程师", py: "gōngchéngshī", vi: "Kỹ sư" },
+            { zh: "会计", py: "kuàijì", vi: "Kế toán" },
+            { zh: "出纳", py: "chūnà", vi: "Thủ quỹ" },
+            { zh: "销售员", py: "xiāoshòuyuán", vi: "Nhân viên bán hàng" },
+            { zh: "销售代表", py: "xiāoshòu dàibiǎo", vi: "Đại diện kinh doanh" },
+            { zh: "客服人员", py: "kèfú rényuán", vi: "Nhân viên CSKH" },
+            { zh: "采购员", py: "cǎigòuyuán", vi: "Nhân viên thu mua" },
+            { zh: "仓库管理员", py: "cāngkù guǎnlǐyuán", vi: "Nhân viên quản lý kho" },
+            { zh: "包装工", py: "bāozhuāng gōng", vi: "Công nhân đóng gói" },
+            { zh: "组装工", py: "zǔzhuāng gōng", vi: "Công nhân lắp ráp" },
+            { zh: "操作员", py: "cāozuòyuán", vi: "Nhân viên vận hành" },
+            { zh: "程序员", py: "chéngxùyuán", vi: "Lập trình viên" },
+            { zh: "设计师", py: "shèjìshī", vi: "Nhà thiết kế" }
+        ];
+
+        const dutiesData = [
+            { dept: "人事部", dutyZh: "招聘、培训、管理员工", dutyVi: "tuyển dụng, đào tạo, quản lý nhân viên" },
+            { dept: "行政部", dutyZh: "处理日常行政工作、安排会议、管理办公用品", dutyVi: "xử lý hành chính, sắp xếp họp, quản lý văn phòng phẩm" },
+            { dept: "财务部", dutyZh: "管理资金、编制预算、控制成本", dutyVi: "quản lý tài chính, lập ngân sách, kiểm soát chi phí" },
+            { dept: "会计部", dutyZh: "记账、做账、核对账目", dutyVi: "ghi sổ, làm sổ sách, đối chiếu sổ sách" },
+            { dept: "销售部", dutyZh: "开发客户、销售产品、跟进订单", dutyVi: "phát triển khách hàng, bán hàng, theo dõi đơn" },
+            { dept: "市场部", dutyZh: "市场调查、市场分析、开拓市场", dutyVi: "khảo sát, phân tích, mở rộng thị trường" },
+            { dept: "营销部", dutyZh: "产品推广、广告宣传、品牌推广", dutyVi: "quảng bá sản phẩm, quảng cáo, phát triển thương hiệu" },
+            { dept: "客服部", dutyZh: "接待客户、回答问题、处理投诉", dutyVi: "tiếp khách, giải đáp, xử lý khiếu nại" },
+            { dept: "采购部", dutyZh: "采购原材料、寻找供应商、谈价格", dutyVi: "mua nguyên liệu, tìm nhà cung cấp, đàm phán giá" },
+            { dept: "生产部", dutyZh: "安排生产、制定生产计划、管理生产流程", dutyVi: "sắp xếp và quản lý sản xuất" },
+            { dept: "研发部", dutyZh: "开发新产品、产品研发、技术创新", dutyVi: "phát triển sản phẩm mới, R&D, đổi mới kỹ thuật" },
+            { dept: "技术部", dutyZh: "技术支持、解决技术问题、维修设备", dutyVi: "hỗ trợ kỹ thuật, giải quyết vấn đề, sửa chữa thiết bị" },
+            { dept: "产品部", dutyZh: "产品规划、产品管理、改进产品", dutyVi: "quy hoạch, quản lý, cải tiến sản phẩm" },
+            { dept: "质量部", dutyZh: "检查产品质量、质量控制", dutyVi: "kiểm tra và kiểm soát chất lượng" },
+            { dept: "物流部", dutyZh: "安排运输、跟踪货物、安排送货", dutyVi: "vận chuyển, theo dõi hàng, giao hàng" },
+            { dept: "仓储部", dutyZh: "入库、出库、清点库存、保管货物", dutyVi: "nhập, xuất, kiểm kê, bảo quản hàng" },
+            { dept: "包装部", dutyZh: "包装、装箱、贴标签", dutyVi: "đóng gói, đóng thùng, dán nhãn" },
+            { dept: "组装部", dutyZh: "组装、安装、调试产品", dutyVi: "lắp ráp, lắp đặt, chạy thử sản phẩm" },
+            { dept: "法务部", dutyZh: "审核合同、处理法律问题", dutyVi: "kiểm tra hợp đồng, xử lý vấn đề pháp lý" },
+            { dept: "信息技术部", dutyZh: "维护系统、解决电脑问题、管理网络", dutyVi: "bảo trì hệ thống, xử lý vấn đề máy tính, quản lý mạng" },
+            { dept: "设计部", dutyZh: "产品设计、平面设计、制作图片", dutyVi: "thiết kế sản phẩm, đồ họa, hình ảnh" },
+            { dept: "公关部", dutyZh: "对外联系、媒体宣传、维护公司形象", dutyVi: "đối ngoại, truyền thông, duy trì hình ảnh công ty" },
+            { dept: "出口部", dutyZh: "处理出口业务、联系国外客户", dutyVi: "xử lý xuất khẩu, liên hệ khách hàng nước ngoài" },
+            { dept: "进口部", dutyZh: "处理进口业务、联系国外供应商", dutyVi: "xử lý nhập khẩu, liên hệ nhà cung cấp nước ngoài" }
+        ];
+
+        const verbsManage = [
+            { zh: "负责", py: "fùzé", vi: "phụ trách" },
+            { zh: "管理", py: "guǎnlǐ", vi: "quản lý" },
+            { zh: "安排", py: "ānpái", vi: "sắp xếp" },
+            { zh: "制定", py: "zhìdìng", vi: "xây dựng / lập" },
+            { zh: "计划", py: "jìhuà", vi: "lập kế hoạch" },
+            { zh: "组织", py: "zǔzhī", vi: "tổ chức" },
+            { zh: "协调", py: "xiétiáo", vi: "điều phối" },
+            { zh: "监督", py: "jiāndū", vi: "giám sát" },
+            { zh: "检查", py: "jiǎnchá", vi: "kiểm tra" },
+            { zh: "考核", py: "kǎohé", vi: "đánh giá" }
+        ];
+
+        const verbsSales = [
+            { zh: "销售", py: "xiāoshòu", vi: "bán hàng" },
+            { zh: "开发", py: "kāifā", vi: "phát triển / khai thác" },
+            { zh: "开拓", py: "kāituò", vi: "mở rộng" },
+            { zh: "推广", py: "tuīguǎng", vi: "quảng bá" },
+            { zh: "联系", py: "liánxì", vi: "liên hệ" },
+            { zh: "介绍", py: "jièshào", vi: "giới thiệu" },
+            { zh: "报价", py: "bàojià", vi: "báo giá" },
+            { zh: "谈判", py: "tánpàn", vi: "đàm phán" },
+            { zh: "签订", py: "qiāndìng", vi: "ký kết" },
+            { zh: "跟进", py: "gēnjìng", vi: "theo dõi" },
+            { zh: "维护", py: "wéihù", vi: "duy trì" }
+        ];
+
+        const verbsProd = [
+            { zh: "生产", py: "shēngchǎn", vi: "sản xuất" },
+            { zh: "组装", py: "zǔzhuāng", vi: "lắp ráp" },
+            { zh: "安装", py: "ānzhuāng", vi: "lắp đặt" },
+            { zh: "调试", py: "tiáoshì", vi: "chạy thử / điều chỉnh" },
+            { zh: "包装", py: "bāozhuāng", vi: "đóng gói" },
+            { zh: "打包", py: "dǎbāo", vi: "đóng gói" },
+            { zh: "装箱", py: "zhuāngxiāng", vi: "đóng thùng" },
+            { zh: "入库", py: "rùkù", vi: "nhập kho" },
+            { zh: "出库", py: "chūkù", vi: "xuất kho" },
+            { zh: "储存", py: "chǔcún", vi: "lưu trữ" },
+            { zh: "保管", py: "bǎoguǎn", vi: "bảo quản" },
+            { zh: "清点", py: "qīngdiǎn", vi: "kiểm đếm" },
+            { zh: "盘点", py: "pándiǎn", vi: "kiểm kê" },
+            { zh: "发货", py: "fāhuò", vi: "xuất / gửi hàng" },
+            { zh: "运输", py: "yùnshū", vi: "vận chuyển" }
+        ];
+
+        const verbsProcess = [
+            { zh: "处理", py: "chǔlǐ", vi: "xử lý" },
+            { zh: "解决", py: "jiějué", vi: "giải quyết" },
+            { zh: "提供", py: "tígōng", vi: "cung cấp" },
+            { zh: "完成", py: "wánchéng", vi: "hoàn thành" },
+            { zh: "提高", py: "tígāo", vi: "nâng cao" },
+            { zh: "降低", py: "jiàngdī", vi: "giảm" },
+            { zh: "控制", py: "kòngzhì", vi: "kiểm soát" },
+            { zh: "分析", py: "fēnxī", vi: "phân tích" },
+            { zh: "调查", py: "diàochá", vi: "khảo sát" },
+            { zh: "记录", py: "jìlù", vi: "ghi chép" },
+            { zh: "报告", py: "bàogào", vi: "báo cáo" },
+            { zh: "沟通", py: "gōutōng", vi: "trao đổi" },
+            { zh: "合作", py: "hézuò", vi: "hợp tác" },
+            { zh: "维护", py: "wéihù", vi: "duy trì" },
+            { zh: "改进", py: "gǎijìn", vi: "cải tiến" },
+            { zh: "审核", py: "shěnhé", vi: "kiểm duyệt" },
+            { zh: "确认", py: "quèrèn", vi: "xác nhận" },
+            { zh: "回复", py: "huífù", vi: "trả lời / phản hồi" },
+            { zh: "通知", py: "tōngzhī", vi: "thông báo" },
+            { zh: "申请", py: "shēnqǐng", vi: "xin / đề nghị" },
+            { zh: "批准", py: "pīzhǔn", vi: "phê duyệt" }
+        ];
+
+        // Speech synthesis Audio helper
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Trình duyệt không hỗ trợ đọc âm thanh TTS.");
+            }
+        }
+
+        // Render Cards Functions
+        function createVocabCard(item, showAudio = true, dutyObj = null) {
+            return `
+                <div class="vocab-card">
+                    <div>
+                        <div class="card-top">
+                            <div>
+                                <div class="chinese-term">${item.zh}</div>
+                                <div class="pinyin-term">${item.py}</div>
+                            </div>
+                            ${showAudio ? `<button class="audio-btn" onclick="speakText('${item.zh}')" title="Nghe đọc âm mẫu">🔊</button>` : ''}
+                        </div>
+                        <div class="meaning-term">${item.vi}</div>
+                    </div>
+                    ${dutyObj ? `
+                        <div class="duty-box">
+                            <div class="duty-title">Nhiệm vụ chính</div>
+                            <div class="duty-zh">${dutyObj.dutyZh}</div>
+                            <div class="duty-vi">👉 ${dutyObj.dutyVi}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderList(list, containerId, hasAudio = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = list.map(item => createVocabCard(item, hasAudio)).join('');
+        }
+
+        function renderDuties() {
+            const container = document.getElementById('grid-duties');
+            container.innerHTML = dutiesData.map(item => `
+                <div class="vocab-card">
+                    <div>
+                        <div class="card-top">
+                            <div>
+                                <div class="chinese-term">${item.dept}</div>
+                            </div>
+                            <button class="audio-btn" onclick="speakText('${item.dept}：${item.dutyZh}')" title="Nghe đọc nhiệm vụ">🔊</button>
+                        </div>
+                    </div>
+                    <div class="duty-box">
+                        <div class="duty-title">Nhiệm vụ chính</div>
+                        <div class="duty-zh">${item.dutyZh}</div>
+                        <div class="duty-vi">👉 ${item.dutyVi}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Switch Tab Function
+        function switchTab(index) {
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.tab-content').forEach((content, idx) => {
+                content.classList.toggle('active', idx === index);
+            });
+        }
+
+        // Initialize Page Data
+        window.onload = () => {
+            renderList(departmentsData, 'grid-departments');
+            
+            renderList(positionsExecutive, 'grid-pos-executive');
+            renderList(positionsManager, 'grid-pos-manager');
+            renderList(positionsStaff, 'grid-pos-staff');
+
+            renderDuties();
+
+            renderList(verbsManage, 'grid-verb-manage');
+            renderList(verbsSales, 'grid-verb-sales');
+            renderList(verbsProd, 'grid-verb-prod');
+            renderList(verbsProcess, 'grid-verb-process');
+        };
+    </script>
+</body>
+</html>
